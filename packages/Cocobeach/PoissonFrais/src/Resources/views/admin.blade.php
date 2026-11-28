@@ -209,22 +209,72 @@
     }
 
     @media (max-width: 992px) {
+        .dashboard-app-wrapper {
+            flex-direction: column !important;
+        }
         .dashboard-sidebar-fixed {
-            position: static;
-            width: 100%;
-            height: auto;
-            border-right: none;
-            border-bottom: 1px solid #1a2f4c;
+            position: relative !important;
+            width: 100% !important;
+            min-width: 100% !important;
+            height: auto !important;
+            border-right: none !important;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.2) !important;
+            padding-bottom: 0.5rem;
+        }
+        .dashboard-sidebar-fixed nav {
+            display: grid !important;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)) !important;
+            gap: 0.35rem !important;
+        }
+        .admin-vertical-item {
+            font-size: 0.75rem !important;
+            padding: 0.45rem 0.65rem !important;
+            border-radius: 6px !important;
+            flex-direction: column !important;
+            align-items: flex-start !important;
+            gap: 0.2rem !important;
+        }
+        .admin-nav-badge {
+            font-size: 0.65rem !important;
+            padding: 0.1rem 0.4rem !important;
         }
         .dashboard-workspace-main {
-            margin-left: 0;
-            width: 100%;
+            margin-left: 0 !important;
+            width: 100% !important;
         }
         .workspace-inner-content {
-            padding: 1rem 0.75rem 2.5rem 0.75rem;
+            padding: 0.75rem 0.5rem 2.5rem 0.5rem !important;
         }
         .workspace-top-bar {
-            padding: 0.85rem 1rem;
+            padding: 0.75rem 1rem !important;
+        }
+        #workspace-top-title {
+            font-size: 1.15rem !important;
+        }
+        .kpi-row-grid {
+            grid-template-columns: repeat(2, 1fr) !important;
+            gap: 0.5rem !important;
+        }
+        .kpi-stat-card {
+            padding: 0.6rem 0.75rem !important;
+        }
+        .kpi-stat-label {
+            font-size: 0.65rem !important;
+        }
+        .kpi-stat-val {
+            font-size: 1.15rem !important;
+            margin: 0.1rem 0 !important;
+        }
+        .kpi-stat-sub {
+            font-size: 0.68rem !important;
+        }
+        .admin-table th, .admin-table td,
+        .species-table th, .species-table td {
+            padding: 0.5rem 0.65rem !important;
+            font-size: 0.76rem !important;
+        }
+        .order-card-box {
+            padding: 0.85rem !important;
         }
     }
 

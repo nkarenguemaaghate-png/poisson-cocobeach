@@ -904,22 +904,91 @@
 
         /* 2. Petits mobiles (< 380px : iPhone SE, Galaxy A, etc.) */
         @media (max-width: 380px) {
-            html { font-size: 13.5px; }
-            .header-top { padding: 0.25rem 0.65rem; }
-            .app-brand-main { font-size: 0.95rem; }
-            .pill-tool { padding: 0.2rem 0.5rem; font-size: 0.7rem; }
-            .be-search-box input { font-size: 0.75rem; padding-left: 2rem; }
-            .bottom-app-bar { height: 60px; }
-            .bottom-cart-raised { width: 48px; height: 48px; top: -12px; }
+            html { font-size: 13px; }
+            .header-top { padding: 0.25rem 0.5rem; }
+            .app-brand-main { font-size: 0.9rem; }
+            .pill-tool { padding: 0.2rem 0.45rem; font-size: 0.68rem; }
+            .be-search-box input { height: 36px; font-size: 0.75rem; padding-left: 2rem; }
+            .bottom-app-bar { height: 54px; }
+            .bottom-cart-raised { width: 44px; height: 44px; top: -10px; }
+            .floating-ai-btn { width: 42px; height: 42px; right: 0.75rem; bottom: 65px; }
+            .fish-media-wrap { height: 160px !important; }
         }
 
         /* 3. Mobiles standards & Phablettes (381px - 767px) */
         @media (max-width: 767px) {
+            html { font-size: 13.5px; }
             .header-tools .pill-hide-sm { display: none; }
             .app-brand-sub { display: none; }
-            .app-main { padding: 0.75rem 0.75rem 2rem 0.75rem; }
+            .app-main { padding: 0.5rem 0.6rem 2rem 0.6rem; }
             .bottom-app-bar {
+                height: 56px;
                 padding-bottom: env(safe-area-inset-bottom, 0);
+            }
+            .bottom-nav-item {
+                font-size: 0.65rem;
+                gap: 0.15rem;
+            }
+            .bottom-nav-item svg {
+                width: 18px;
+                height: 18px;
+            }
+            .bottom-cart-raised {
+                width: 46px;
+                height: 46px;
+                top: -10px;
+            }
+            .bottom-cart-raised svg {
+                width: 20px;
+                height: 20px;
+            }
+            .floating-ai-btn {
+                width: 44px;
+                height: 44px;
+                right: 0.85rem;
+                bottom: 68px;
+            }
+            .floating-cart-bar {
+                bottom: 68px;
+                padding: 0.45rem 0.75rem;
+                border-radius: 12px;
+            }
+            .floating-cart-num {
+                font-size: 0.6rem;
+                width: 16px;
+                height: 16px;
+            }
+            .btn-floating-view-cart {
+                padding: 0.4rem 0.85rem;
+                font-size: 0.78rem;
+            }
+            /* Cartes de poissons plus compactes et élégantes */
+            .fresh-fish-grid {
+                grid-template-columns: repeat(2, 1fr) !important;
+                gap: 0.65rem !important;
+            }
+            .fish-media-wrap {
+                height: 135px !important;
+            }
+            .catalog-title {
+                font-size: 1.25rem !important;
+            }
+            .cat-quickcard-num {
+                width: 28px !important;
+                height: 28px !important;
+                font-size: 0.75rem !important;
+            }
+            .cat-quickcard-name {
+                font-size: 0.82rem !important;
+            }
+            .cat-quickcard-hint {
+                font-size: 0.7rem !important;
+            }
+            .fresh-fish-card h3, .fresh-fish-card .fish-card-name {
+                font-size: 0.85rem !important;
+            }
+            .fresh-fish-card .fish-price {
+                font-size: 0.95rem !important;
             }
         }
 
