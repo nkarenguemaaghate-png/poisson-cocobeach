@@ -1,0 +1,67 @@
+========================================================================
+POISSON COCOBEACH - GUIDE RAPIDE DE DEPLOIEMENT & INSTALLATION
+========================================================================
+
+Ce projet est complet, avec toutes les dependances vendor/, les packages,
+les images, les vues personnalisees et la base de donnees pre-configuree.
+
+------------------------------------------------------------------------
+1. PREREQUIS SUR LE PC DE VOTRE AMI
+------------------------------------------------------------------------
+- Avoir XAMPP installe (ou Apache + MySQL + PHP 8.1 ou 8.2)
+- Activer les modules Apache et MySQL dans le panneau de controle XAMPP
+
+------------------------------------------------------------------------
+2. INSTALLATION EN 3 ETAPES
+------------------------------------------------------------------------
+
+ETAPE 1 : EXTRACTION DU DOSSIER
+Extraire le dossier "bagisto-cocobeach" dans le repertoire web :
+   C:\xampp\htdocs\bagisto-cocobeach
+(ou n'importe quel dossier de votre choix sur le PC)
+
+ETAPE 2 : IMPORTATION DE LA BASE DE DONNEES
+Option A - Via phpMyAdmin :
+   1. Ouvrir le navigateur sur http://127.0.0.1/phpmyadmin/
+   2. Cliquer sur l'onglet "Importer"
+   3. Choisir le fichier "bagisto_cocobeach_database.sql" situe a la racine du projet
+   4. Cliquer sur "Executer" en bas.
+   (La base "bagisto_cocobeach" et toutes les tables seront creees automatiquement)
+
+Option B - Via la ligne de commande MySQL :
+   mysql -u root < bagisto_cocobeach_database.sql
+
+ETAPE 3 : LANCER LE SITE
+Double-cliquez simplement sur le fichier :
+   DEMARRER_SERVEUR.bat
+
+Le serveur demarrera automatiquement sur :
+   http://127.0.0.1:8000
+
+------------------------------------------------------------------------
+3. LIENS D'ACCES & COMPTES
+------------------------------------------------------------------------
+- Accueil du site :
+  http://127.0.0.1:8000
+
+- Marche public / Peche du jour :
+  http://127.0.0.1:8000/la-peche-du-jour
+
+- Espace Direction & Gerance :
+  http://127.0.0.1:8000/admin/login
+  Email    : nkarenguemaaghate@gmail.com
+  Password : 2023 Nguema
+
+------------------------------------------------------------------------
+4. CONFIGURATION DU FICHIER .env (SI BESOIN)
+------------------------------------------------------------------------
+Le fichier .env est deja configure pour une installation standard :
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=bagisto_cocobeach
+DB_USERNAME=root
+DB_PASSWORD=
+
+Si MySQL utilise un mot de passe specifique sur le PC, modifiez simplement la ligne DB_PASSWORD=.
+========================================================================
