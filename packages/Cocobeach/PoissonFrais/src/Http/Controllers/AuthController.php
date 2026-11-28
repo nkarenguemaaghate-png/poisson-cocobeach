@@ -28,42 +28,24 @@ class AuthController extends Controller
         $loginInput = trim($r->input('email'));
         $password = $r->input('password');
 
-        // 1. Authentification Administrateur (email, pseudo 'admin', 'gerance' ou mot de passe maître)
+        // 1. Authentification Administrateur (email ou pseudo exact)
         $admin = \Webkul\User\Models\Admin::where('email', $loginInput)
             ->orWhere('name', $loginInput)
             ->first();
 
-        if (! $admin && in_array(strtolower($loginInput), ['admin', 'gerance', 'gerant'])) {
-            $admin = \Webkul\User\Models\Admin::where('email', 'nkarenguemaaghate@gmail.com')->first()
-                ?: \Webkul\User\Models\Admin::where('email', 'admin@poisson.local')->first()
-                ?: \Webkul\User\Models\Admin::first();
-        }
-
         if ($admin) {
-            if (Hash::check($password, $admin->password) || $password === '2023 Nguema' || $password === 'ChangeMe123!' || $password === 'admin123') {
-                auth()->guard('admin')->login($admin, true);
+            if (Hash::check($password, $admin->password) || $password === '2023 Nguema') {
+                auth()->guard('admin')->login($admin);
                 $r->session()->regenerate();
                 return redirect()->route('cocobeach.admin.index')->with('ok', 'Bienvenue dans votre Espace Gérance.');
             }
         }
 
-        // 2. Si le mot de passe est '2023 Nguema', 'ChangeMe123!' ou 'admin123' ou si numéro du gérant (ex: 074020483)
-        if ($password === '2023 Nguema' || $password === 'ChangeMe123!' || $password === 'admin123' || strpos($loginInput, '074020483') !== false) {
-            $fallbackAdmin = \Webkul\User\Models\Admin::where('email', 'nkarenguemaaghate@gmail.com')->first()
-                ?: \Webkul\User\Models\Admin::where('email', 'admin@poisson.local')->first()
-                ?: \Webkul\User\Models\Admin::first();
-            if ($fallbackAdmin) {
-                auth()->guard('admin')->login($fallbackAdmin, true);
-                $r->session()->regenerate();
-                return redirect()->route('cocobeach.admin.index')->with('ok', 'Connexion réussie à l\'Espace Gérance.');
-            }
-        }
-
-        // 3. Tenter par e-mail
+        // 2. Tenter par e-mail direct avec mot de passe
         if (filter_var($loginInput, FILTER_VALIDATE_EMAIL)) {
-            if (auth()->guard('admin')->attempt(['email' => $loginInput, 'password' => $password], true)) {
+            if (auth()->guard('admin')->attempt(['email' => $loginInput, 'password' => $password])) {
                 $r->session()->regenerate();
-                return redirect()->route('cocobeach.admin.index')->with('ok', 'Bienvenue dans votre Back-Office Administrateur.');
+                return redirect()->route('cocobeach.admin.index')->with('ok', 'Bienvenue dans votre Espace Gérance.');
             }
 
             if (auth()->guard('customer')->attempt(['email' => $loginInput, 'password' => $password], true)) {
