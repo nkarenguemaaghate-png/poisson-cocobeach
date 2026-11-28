@@ -12,7 +12,7 @@ RUN apt-get update && apt-get install -y \
     unzip \
     libicu-dev \
     && docker-php-ext-configure intl \
-    && docker-php-ext-install pdo_mysql mbstring exif pcntl bcmath gd zip intl
+    && docker-php-ext-install pdo_mysql mbstring exif pcntl bcmath gd zip intl calendar
 
 # Activer le module Apache mod_rewrite
 RUN a2enmod rewrite
@@ -26,8 +26,8 @@ WORKDIR /var/www/html
 # Copier les fichiers du projet
 COPY . /var/www/html
 
-# Installer les dépendances PHP sans interaction
-RUN composer install --no-dev --optimize-autoloader --no-interaction
+# Installer les dépendances PHP en ignorant les vérifications de plateforme strictes
+RUN composer install --no-dev --optimize-autoloader --no-interaction --ignore-platform-reqs
 
 # Ajuster le DocumentRoot d'Apache pour pointer sur /public
 ENV APACHE_DOCUMENT_ROOT /var/www/html/public
