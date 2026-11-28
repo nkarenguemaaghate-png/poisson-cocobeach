@@ -200,8 +200,8 @@
 
             <div class="form-group-field">
                 <label>E-mail</label>
-                <input type="email" name="email" id="loginEmail" value="{{ old('email', 'nkarenguemaaghate@gmail.com') }}" class="input-text-std"
-                       placeholder="nkarenguemaaghate@gmail.com" required autofocus>
+                <input type="email" name="email" id="loginEmail" value="{{ old('email') }}" class="input-text-std"
+                       placeholder="exemple@email.com" required autofocus>
                 <div class="input-helper-text">
                     E-mail officiel de la gérance de la poissonnerie.
                 </div>
@@ -211,7 +211,7 @@
                 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.35rem;">
                     <label style="margin:0;">Mot de passe</label>
                 </div>
-                <input type="password" name="password" id="loginPassword" value="2023 Nguema" class="input-text-std" placeholder="••••••••" required>
+                <input type="password" name="password" id="loginPassword" value="" class="input-text-std" placeholder="••••••••" required>
             </div>
 
             <button type="submit" class="btn-auth-submit">
